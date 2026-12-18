@@ -1,5 +1,6 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
+
 import 'biz_card.dart';
 import 'card_screen.dart';
 import 'cards_db.dart';
@@ -51,7 +52,10 @@ class _FormScreenState extends State<FormScreen> {
         if (!mounted) return;
         _showMessage('נשמר בענן');
         _clearForm();
-        Navigator.push(context, MaterialPageRoute(builder: (_) => CardScreen(card: saved)));
+        Navigator.push(
+          context,
+          MaterialPageRoute(builder: (_) => CardScreen(card: saved)),
+        );
       } else {
         await CardsDb.cards.doc(widget.editing!.id).update(card.toMap());
         if (!mounted) return;
@@ -109,7 +113,10 @@ class _FormScreenState extends State<FormScreen> {
           children: [
             TextFormField(
               controller: _name,
-              decoration: const InputDecoration(labelText: 'שם מלא', border: OutlineInputBorder()),
+              decoration: const InputDecoration(
+                labelText: 'שם מלא',
+                border: OutlineInputBorder(),
+              ),
               validator: (value) {
                 final text = (value ?? '').trim();
                 if (text.isEmpty) return 'חובה למלא שם';
@@ -120,24 +127,36 @@ class _FormScreenState extends State<FormScreen> {
             const SizedBox(height: 12),
             TextFormField(
               controller: _job,
-              decoration: const InputDecoration(labelText: 'תפקיד', border: OutlineInputBorder()),
+              decoration: const InputDecoration(
+                labelText: 'תפקיד',
+                border: OutlineInputBorder(),
+              ),
             ),
             const SizedBox(height: 12),
             TextFormField(
               controller: _phone,
               keyboardType: TextInputType.phone,
               textDirection: TextDirection.ltr,
-              decoration: const InputDecoration(labelText: 'טלפון', border: OutlineInputBorder()),
+              decoration: const InputDecoration(
+                labelText: 'טלפון',
+                border: OutlineInputBorder(),
+              ),
             ),
             const SizedBox(height: 12),
             TextFormField(
               controller: _site,
               keyboardType: TextInputType.url,
               textDirection: TextDirection.ltr,
-              decoration: const InputDecoration(labelText: 'אתר', border: OutlineInputBorder()),
+              decoration: const InputDecoration(
+                labelText: 'אתר',
+                border: OutlineInputBorder(),
+              ),
             ),
             const SizedBox(height: 20),
-            FilledButton(onPressed: _save, child: Text(_isEdit ? 'שמור שינויים' : 'צור כרטיס')),
+            FilledButton(
+              onPressed: _save,
+              child: Text(_isEdit ? 'שמור שינויים' : 'צור כרטיס'),
+            ),
           ],
         ),
       ),

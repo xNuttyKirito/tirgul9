@@ -1,5 +1,6 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
+
 import 'biz_card.dart';
 import 'card_screen.dart';
 import 'cards_db.dart';
@@ -19,14 +20,22 @@ class _CardsListScreenState extends State<CardsListScreen> {
         title: const Text('מחיקת כרטיס'),
         content: Text('למחוק את הכרטיס של ${card.name}?'),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(context, false), child: const Text('ביטול')),
-          FilledButton(onPressed: () => Navigator.pop(context, true), child: const Text('מחק')),
+          TextButton(
+            onPressed: () => Navigator.pop(context, false),
+            child: const Text('ביטול'),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(context, true),
+            child: const Text('מחק'),
+          ),
         ],
       ),
     );
     if (yes != true) return;
     try {
-      // TODO 12
+      await CardsDb.cards.doc(card.id).delete();
+      if (!mounted) return;
+      _showMessage('נמחק');
     } on FirebaseException catch (e) {
       if (!mounted) return;
       _showMessage('Firestore: ${e.code}');
@@ -57,7 +66,9 @@ class _CardsListScreenState extends State<CardsListScreen> {
           ),
           Expanded(
             child: StreamBuilder<QuerySnapshot<Map<String, dynamic>>>(
-              stream: CardsDb.cards.orderBy('createdAt', descending: true).snapshots(),
+              stream: CardsDb.cards
+                  .orderBy('createdAt', descending: true)
+                  .snapshots(),
               builder: (context, snapshot) {
                 if (snapshot.hasError) {
                   return Center(child: Text('Firestore: ${snapshot.error}'));
@@ -65,7 +76,9 @@ class _CardsListScreenState extends State<CardsListScreen> {
                 if (!snapshot.hasData) {
                   return const Center(child: CircularProgressIndicator());
                 }
-                final cards = snapshot.data!.docs.map((doc) => BizCard.fromDoc(doc)).toList();
+                final cards = snapshot.data!.docs
+                    .map((doc) => BizCard.fromDoc(doc))
+                    .toList();
                 final countText = '${cards.length} כרטיסים בענן';
                 return Column(
                   children: [
@@ -79,10 +92,15 @@ class _CardsListScreenState extends State<CardsListScreen> {
                               title: Text(card.name),
                               subtitle: Text(card.job),
                               onTap: () {
-                                Navigator.push(context, MaterialPageRoute(builder: (_) => CardScreen(card: card)));
+                                Navigator.push(
+                                  context,
+                                  MaterialPageRoute(
+                                    builder: (_) => CardScreen(card: card),
+                                  ),
+                                );
                               },
                               onLongPress: () {
-                                // TODO 11
+                                _askDelete(card);
                               },
                             ),
                         ],

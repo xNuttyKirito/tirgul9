@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+
 import 'biz_card.dart';
 import 'form_screen.dart';
 
@@ -16,7 +17,10 @@ class CardScreen extends StatelessWidget {
             icon: const Icon(Icons.edit),
             tooltip: 'ערוך',
             onPressed: () {
-              Navigator.pushReplacement(context, MaterialPageRoute(builder: (_) => FormScreen(editing: card)));
+              Navigator.pushReplacement(
+                context,
+                MaterialPageRoute(builder: (_) => FormScreen(editing: card)),
+              );
             },
           ),
         ],
@@ -28,14 +32,26 @@ class CardScreen extends StatelessWidget {
           padding: const EdgeInsets.all(20),
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(16),
-            gradient: const LinearGradient(colors: [Color(0xFF6750A4), Color(0xFF3D2A7A)]),
+            gradient: const LinearGradient(
+              colors: [Color(0xFF6750A4), Color(0xFF3D2A7A)],
+            ),
           ),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(card.name, style: const TextStyle(color: Colors.white, fontSize: 26, fontWeight: FontWeight.bold)),
-              Text(card.job, style: const TextStyle(color: Colors.white70, fontSize: 16)),
+              Text(
+                card.name,
+                style: const TextStyle(
+                  color: Colors.white,
+                  fontSize: 26,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+              Text(
+                card.job,
+                style: const TextStyle(color: Colors.white70, fontSize: 16),
+              ),
               const SizedBox(height: 16),
               _line(Icons.phone, card.phone),
               _line(Icons.language, card.site),
@@ -54,7 +70,13 @@ class CardScreen extends StatelessWidget {
         children: [
           Icon(icon, color: Colors.white, size: 18),
           const SizedBox(width: 8),
-          Expanded(child: Text(value, textDirection: TextDirection.ltr, style: const TextStyle(color: Colors.white))),
+          Expanded(
+            child: Text(
+              value,
+              textDirection: TextDirection.ltr,
+              style: const TextStyle(color: Colors.white),
+            ),
+          ),
         ],
       ),
     );

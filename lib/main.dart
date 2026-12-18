@@ -1,5 +1,6 @@
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
+
 import 'firebase_options.dart';
 import 'form_screen.dart';
 
@@ -18,10 +19,8 @@ class BizCardApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       title: 'כרטיס ביקור',
       theme: ThemeData(colorSchemeSeed: Colors.deepPurple),
-      builder: (context, child) => Directionality(
-        textDirection: TextDirection.rtl,
-        child: child!,
-      ),
+      builder: (context, child) =>
+          Directionality(textDirection: TextDirection.rtl, child: child!),
       home: const FormScreen(),
     );
   }
