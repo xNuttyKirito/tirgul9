@@ -42,7 +42,12 @@ class _FormScreenState extends State<FormScreen> {
       if (!_isEdit) {
         final data = card.toMap();
         data['createdAt'] = FieldValue.serverTimestamp();
-        // TODO 1-3
+        final doc = await CardsDb.cards.add(data);
+        final saved = card.withId(doc.id);
+        if (!mounted) return;
+        _showMessage('נשמר בענן');
+        _clearForm();
+        Navigator.push(context, MaterialPageRoute(builder: (_) => CardScreen(card: saved)));
       } else {
         // TODO 10
       }
