@@ -79,7 +79,7 @@ class _CardsListScreenState extends State<CardsListScreen> {
                               title: Text(card.name),
                               subtitle: Text(card.job),
                               onTap: () {
-                                // TODO 7
+                                Navigator.push(context, MaterialPageRoute(builder: (_) => CardScreen(card: card)));
                               },
                               onLongPress: () {
                                 // TODO 11
