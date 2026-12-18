@@ -57,7 +57,7 @@ class _CardsListScreenState extends State<CardsListScreen> {
           ),
           Expanded(
             child: StreamBuilder<QuerySnapshot<Map<String, dynamic>>>(
-              stream: null, // TODO 4
+              stream: CardsDb.cards.orderBy('createdAt', descending: true).snapshots(),
               builder: (context, snapshot) {
                 if (snapshot.hasError) {
                   return Center(child: Text('Firestore: ${snapshot.error}'));
@@ -65,8 +65,8 @@ class _CardsListScreenState extends State<CardsListScreen> {
                 if (!snapshot.hasData) {
                   return const Center(child: CircularProgressIndicator());
                 }
-                final cards = <BizCard>[]; // TODO 5
-                final countText = ''; // TODO 6
+                final cards = snapshot.data!.docs.map((doc) => BizCard.fromDoc(doc)).toList();
+                final countText = '${cards.length} כרטיסים בענן';
                 return Column(
                   children: [
                     Text(countText),
