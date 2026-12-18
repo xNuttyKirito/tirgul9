@@ -26,7 +26,11 @@ class _FormScreenState extends State<FormScreen> {
   void initState() {
     super.initState();
     if (_isEdit) {
-      // TODO 9
+      final original = widget.editing!;
+      _name.text = original.name;
+      _job.text = original.job;
+      _phone.text = original.phone;
+      _site.text = original.site;
     }
   }
 
@@ -49,7 +53,10 @@ class _FormScreenState extends State<FormScreen> {
         _clearForm();
         Navigator.push(context, MaterialPageRoute(builder: (_) => CardScreen(card: saved)));
       } else {
-        // TODO 10
+        await CardsDb.cards.doc(widget.editing!.id).update(card.toMap());
+        if (!mounted) return;
+        _showMessage('הכרטיס עודכן');
+        Navigator.pop(context);
       }
     } on FirebaseException catch (e) {
       if (!mounted) return;

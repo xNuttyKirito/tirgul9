@@ -16,7 +16,7 @@ class CardScreen extends StatelessWidget {
             icon: const Icon(Icons.edit),
             tooltip: 'ערוך',
             onPressed: () {
-              // TODO 8
+              Navigator.pushReplacement(context, MaterialPageRoute(builder: (_) => FormScreen(editing: card)));
             },
           ),
         ],
